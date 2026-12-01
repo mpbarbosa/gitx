@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added a `[c]` shortcut that uses the jsDelivr-mirrored `olinda_copilot_sdk.ts` client to generate a commit draft from staged changes, lets you edit it inline, and then runs `git commit -m ...`.
+- Added a `[h]` hint-bar action that opens an inline args box and runs `git help <args>` in the selected repository.
+- Added a `[u]` shortcut that runs a recursive submodule-sync script for the selected repository and nested repositories, executing `git submodule sync --recursive` plus `git submodule update --init --recursive`.
 - Added Prettier-based repository formatting with `npm run format` and `npm run format:check`.
 - Added JSDoc comments across the main source modules and the pajussara CDN sync script.
 - Added a dedicated `npm run test:coverage` command and expanded Jest coverage for the Git/TUI helpers.
@@ -16,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Updated Copilot commit draft fallback so `[c]` uses the installed `copilot` CLI and its `copilot login` / `GH_TOKEN` / `GITHUB_TOKEN` auth state when no explicit Copilot token is configured.
 - Updated workflow metadata and contributor guidance to include the formatter commands and current documentation layout.
 - Documented the repository dependency update policy in `README.md`.
 

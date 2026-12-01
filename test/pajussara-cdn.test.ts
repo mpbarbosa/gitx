@@ -3,9 +3,12 @@ import type {
 	DirectoryTextBrowserPane,
 	DirectoryTextBrowserProps,
 	DirectoryTextBrowserWithStatusBarProps,
+	ErrorDetailPanelError,
+	ErrorDetailPanelProps,
 	StatusBarHint,
 	StatusBarProps,
-	TextListItem
+	TextListItem,
+	TextListPanelProps
 } from '../src/pajussara-cdn';
 
 const directoryTextBrowserMock = function DirectoryTextBrowser() {
@@ -17,7 +20,15 @@ const directoryTextBrowserWithStatusBarMock =
 		return null;
 	};
 
+const errorDetailPanelMock = function ErrorDetailPanel() {
+	return null;
+};
+
 const statusBarMock = function StatusBar() {
+	return null;
+};
+
+const textListPanelMock = function TextListPanel() {
 	return null;
 };
 
@@ -32,8 +43,16 @@ jest.unstable_mockModule(
 	})
 );
 
+jest.unstable_mockModule('#pajussara_tui_comp/ErrorDetailPanel', () => ({
+	ErrorDetailPanel: errorDetailPanelMock
+}));
+
 jest.unstable_mockModule('#pajussara_tui_comp/StatusBar', () => ({
 	StatusBar: statusBarMock
+}));
+
+jest.unstable_mockModule('#pajussara_tui_comp/TextListPanel', () => ({
+	TextListPanel: textListPanelMock
 }));
 
 describe('pajussara-cdn exports', () => {
@@ -48,7 +67,9 @@ describe('pajussara-cdn exports', () => {
 		expect(pajussaraCdn.DirectoryTextBrowserWithStatusBar).toBe(
 			directoryTextBrowserWithStatusBarMock
 		);
+		expect(pajussaraCdn.ErrorDetailPanel).toBe(errorDetailPanelMock);
 		expect(pajussaraCdn.StatusBar).toBe(statusBarMock);
+		expect(pajussaraCdn.TextListPanel).toBe(textListPanelMock);
 	});
 
 	it('does not expose unexpected runtime exports', async () => {
@@ -58,7 +79,9 @@ describe('pajussara-cdn exports', () => {
 			[
 				'DirectoryTextBrowser',
 				'DirectoryTextBrowserWithStatusBar',
-				'StatusBar'
+				'ErrorDetailPanel',
+				'StatusBar',
+				'TextListPanel'
 			].sort()
 		);
 		expect('NotARealExport' in pajussaraCdn).toBe(false);
@@ -69,15 +92,23 @@ describe('pajussara-cdn exports', () => {
 		const pane: DirectoryTextBrowserPane = {} as DirectoryTextBrowserPane;
 		const withStatusBarProps: DirectoryTextBrowserWithStatusBarProps =
 			{} as DirectoryTextBrowserWithStatusBarProps;
+		const errorDetailPanelError: ErrorDetailPanelError =
+			{} as ErrorDetailPanelError;
+		const errorDetailPanelProps: ErrorDetailPanelProps =
+			{} as ErrorDetailPanelProps;
 		const statusBarHint: StatusBarHint = {} as StatusBarHint;
 		const statusBarProps: StatusBarProps = {} as StatusBarProps;
 		const textListItem: TextListItem = {} as TextListItem;
+		const textListPanelProps: TextListPanelProps = {} as TextListPanelProps;
 
 		expect(props).toBeDefined();
 		expect(pane).toBeDefined();
 		expect(withStatusBarProps).toBeDefined();
+		expect(errorDetailPanelError).toBeDefined();
+		expect(errorDetailPanelProps).toBeDefined();
 		expect(statusBarHint).toBeDefined();
 		expect(statusBarProps).toBeDefined();
 		expect(textListItem).toBeDefined();
+		expect(textListPanelProps).toBeDefined();
 	});
 });

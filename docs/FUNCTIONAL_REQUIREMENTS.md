@@ -26,23 +26,32 @@
 
 ### Command execution
 
+- Pressing `c` must generate a commit-message draft from the staged changes in the selected repository.
+- Pressing `a` must execute `git add .` against the selected directory.
+- Pressing `u` must run the committed submodule-sync script against the selected directory and any nested repositories it contains.
+- The submodule-sync script must run `git submodule sync --recursive` followed by `git submodule update --init --recursive` in each discovered repository.
+- The generated commit message must be reviewable and editable in the TUI before `git commit` runs.
+- Confirming the edited draft must execute `git commit -m <message>` against the selected directory.
+- The UI must surface readable errors when no staged changes are present or Copilot generation fails.
 - `git fetch --prune` must execute on demand against the selected directory.
 - `git pull` and `git push` must execute against the selected directory.
-- Running, successful, and failed fetch/pull/push actions must expose contextual command feedback in the primary status bar.
+- Running, successful, and failed fetch/pull/push/submodule-sync actions must expose contextual command feedback in the primary status bar.
 - Command failures must surface a readable error message in the status bar.
 - Git commands must use the selected directory as the working directory.
 
 ### Keyboard interaction
 
 - The UI must support keyboard navigation for directory selection and text-pane paging.
-- The primary shortcuts must include `q`, `Tab`, `r`, `s`, `d`, `b`, `l`, `p`, and `x`.
+- The primary shortcuts must include `q`, `Tab`, `a`, `c`, `r`, `u`, `s`, `d`, `b`, `h`, `l`, `p`, and `x`.
 - The Git log submenu must support `1`, `2`, arrow keys, `Enter`, and `Esc`.
+- The inline `git help` and `git commit` editors must support typing, `Backspace`, `Enter`, and `Esc`.
 - Switching repositories or text views must clear stale command-feedback state from earlier Git actions.
 
 ## Non-Functional Requirements
 
 - The codebase must remain compatible with Node.js ESM and TypeScript `NodeNext`.
 - Generated vendor files must be refreshed through `npm run sync:pajussara`, not hand-edited.
+- Generated Copilot SDK vendor files must be refreshed through `npm run sync:olinda`, not hand-edited.
 - Application-specific behavior must remain in `src/`.
 - Repository formatting must run through Prettier via `npm run format` and `npm run format:check`.
 - JavaScript/TypeScript and Markdown linting must run through `npm run lint`.
